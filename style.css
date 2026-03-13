@@ -124,6 +124,7 @@ ul {
     display: none;
     flex-direction: column;
     cursor: pointer;
+    z-index: 1001;
 }
 
 .bar {
@@ -132,6 +133,18 @@ ul {
     background-color: var(--white);
     margin: 4px 0;
     transition: var(--transition);
+}
+
+.menu-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active .bar:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+}
+
+.menu-toggle.active .bar:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
 }
 
 /* Buttons */
@@ -247,6 +260,12 @@ ul {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .cube-accent {
@@ -435,28 +454,88 @@ input:focus, textarea:focus {
 
 @media (max-width: 768px) {
     .nav-links {
-        display: none;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: var(--black);
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transition: var(--transition);
+        z-index: 1000;
+        padding-top: var(--header-height);
     }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links a:not(.btn) {
+        font-size: 1.5rem;
+    }
+
     .menu-toggle {
         display: flex;
     }
+
     .hero-title {
         font-size: 2.8rem;
     }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero-btns {
+        justify-content: center;
+        flex-direction: column;
+    }
+
     .pillars-grid {
         grid-template-columns: 1fr;
     }
+
     .pipeline-steps {
         flex-direction: column;
     }
+
     .step-line {
         width: 2px;
         height: 40px;
     }
+
     .section-title {
         font-size: 2rem;
     }
+
     .contact-grid {
+        padding: 2rem;
+    }
+}
+
+/* Specific tweaks for small mobile (iPhone SE, etc) */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .container {
+        padding: 0 1.5rem;
+    }
+    .hero-btns .btn {
+        width: 100%;
+        text-align: center;
+    }
+    .pipeline {
+        padding: 1.5rem;
+    }
+    .community-box {
         padding: 2rem;
     }
 }

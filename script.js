@@ -10,17 +10,27 @@ window.addEventListener('scroll', function() {
     }
 });
 
-// Mobile Menu Toggle (Simplified for now)
+// Mobile Menu Toggle
 const mobileMenu = document.getElementById('mobile-menu');
 const navLinks = document.querySelector('.nav-links');
+const navItems = document.querySelectorAll('.nav-links a');
 
 if (mobileMenu) {
     mobileMenu.addEventListener('click', () => {
-        // Toggle mobile menu logic could be added here
-        // For a single page, often we just scroll to sections
-        alert('Mobile menu feature would open a drawer here.');
+        mobileMenu.classList.toggle('active');
+        navLinks.classList.toggle('active');
     });
 }
+
+// Close mobile menu when a link is clicked
+navItems.forEach(item => {
+    item.addEventListener('click', () => {
+        if (navLinks.classList.contains('active')) {
+            mobileMenu.classList.remove('active');
+            navLinks.classList.remove('active');
+        }
+    });
+});
 
 // Form Submission (Placeholder)
 const contactForm = document.querySelector('.contact-form');
